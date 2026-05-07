@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+  </head>
+
+  <body>
+    <div align="center">
+      <h2>View Notes</h2>
+
+      <table border="1" width="400">
+        <tr>
+          <td>Title</td>
+          <td>Note</td>
+          <td>Action</td>
+        </tr>
+
+        {% for note in notes %}
+            <tr>
+              <td>{{ note.title }}</td>
+              <td>{{ note.desc }}</td>
+              <td>
+                <a href="/delete/{{note._id}}">Delete</a>
+              </td>
+            </tr>
+        {% endfor %}
+      </table>
+
+      <hr />
+
+      <a href="/create">Add Note</a>
+    </div>
+  </body>
+</html>

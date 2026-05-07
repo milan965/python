@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div align="center">
+        <h2>Add Note</h2>
+        <form action="/addnote" method="post">
+            <table border="1">
+                <tr>
+                    <td>Note Title</td>
+                    <td><input type="text" name="title" placeholder="note title"></td>
+                </tr>
+                <tr>
+                    <td>Note Description</td>
+                    <td><input type="text" name="desc" placeholder="note description"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="submit" value="submit">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <h2>View Notes</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in notes %}
+                    <tr>
+                        <td>{{item.note}}</td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
