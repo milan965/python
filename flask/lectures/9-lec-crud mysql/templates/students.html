@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Students</title>
+</head>
+
+<body>
+
+    <h1>Student List</h1>
+
+    <form method="GET" action="/students">
+
+        <input type="text" name="search" placeholder="Search student..." value="{{ search or '' }}">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <a href="/students">
+        Clear Search
+    </a>
+
+    <hr>
+
+
+    <a href="/add-student">
+        Add Student
+    </a>
+
+    <br><br>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student.id }}</td>
+
+            <td>{{ student.name }}</td>
+
+            <td>{{ student.email }}</td>
+
+            <td>{{ student.course }}</td>
+
+
+            <td>
+
+                <a href="/delete-student/{{ student.id }}">
+                    Delete
+                </a>
+                ||
+                <a href="/edit-student/{{ student.id }}">
+                    Edit
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

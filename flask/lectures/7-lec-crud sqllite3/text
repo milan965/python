@@ -1,0 +1,14 @@
+create a virtual enviroment
+python -m venv venv
+
+Windows પર activate:
+venv\Scripts\activate
+
+જો successfully activate થયું હોય તો terminal માં કંઈક આવું દેખાશે:
+(venv) C:\flask_course>
+
+Flask Install
+pip install flask
+
+
+create app.py
