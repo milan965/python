@@ -16,3 +16,9 @@ VALUES
 ('Priya', 'priya@gmail.com', 'PHP'),
 ('Neha', 'neha@gmail.com', 'JavaScript');
 
+ALTER TABLE students
+ADD COLUMN gender VARCHAR(20),
+ADD COLUMN hobby VARCHAR(255),
+ADD COLUMN city VARCHAR(100),
+ADD COLUMN image VARCHAR(255);
+
